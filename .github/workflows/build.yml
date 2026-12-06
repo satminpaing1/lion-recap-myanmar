@@ -59,13 +59,13 @@ jobs:
       - name: Install Python dependencies
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install customtkinter pillow yt-dlp pyinstaller
+          python3 -m pip install customtkinter pillow yt-dlp pyinstaller imageio-ffmpeg
 
-      - name: Download static FFmpeg for macOS
+      - name: Extract static FFmpeg for macOS
         run: |
-          curl -L -o ffmpeg.zip "https://evermeet.cx/ffmpeg/getrelease/zip"
-          unzip -o ffmpeg.zip
-          chmod +x ffmpeg
+          python3 -c "import imageio_ffmpeg, shutil; shutil.copy(imageio_ffmpeg.get_ffmpeg_exe(), './ffmpeg')"
+          chmod +x ./ffmpeg
+          ./ffmpeg -version
 
       - name: Build macOS App (.app)
         run: |
